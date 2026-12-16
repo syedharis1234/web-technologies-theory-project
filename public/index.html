@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance Management System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="menu">
+  <b>Attendance Management System</b>
+  <span id="who"></span>
+  <button onclick="doLogout()">Logout</button>
+</div>
+
+<div class="tabs">
+  <button class="tab" onclick="showTab('students')">Students</button>
+  <button class="tab" onclick="showTab('classes')">Classes</button>
+  <button class="tab" onclick="showTab('attendance')">Mark Attendance</button>
+  <button class="tab" onclick="showTab('register')">Monthly Register</button>
+  <button class="tab" onclick="showTab('report')">Report</button>
+</div>
+
+
+<div id="students" class="page">
+  <h2>Students</h2>
+
+  <p class="hint" id="studentFormTitle">Add a new student</p>
+
+  <div class="formRow">
+    <div>
+      <label>Roll Number</label>
+      <input type="text" id="rollNo" size="10">
+    </div>
+    <div>
+      <label>Name</label>
+      <input type="text" id="studentName" size="22">
+    </div>
+    <div>
+      <label>Class</label>
+      <select id="studentClass"></select>
+    </div>
+    <div>
+      <button id="studentSaveButton" onclick="saveStudent()">Add Student</button>
+      <button class="grey" id="studentCancelButton" onclick="resetStudentForm()">Cancel</button>
+    </div>
+  </div>
+
+  <hr>
+
+  <label>Show students of class</label>
+  <select id="filterClass" onchange="loadStudents()"></select>
+
+  <table id="studentTable">
+    <tr>
+      <th>Roll No</th>
+      <th>Name</th>
+      <th>Class</th>
+      <th>Actions</th>
+    </tr>
+  </table>
+</div>
+
+
+<div id="classes" class="page">
+  <h2>Classes</h2>
+
+  <div class="formRow">
+    <div>
+      <label>Class Name</label>
+      <input type="text" id="className" size="20" placeholder="for example BCA">
+    </div>
+    <div>
+      <button onclick="addClass()">Add Class</button>
+    </div>
+  </div>
+
+  <table id="classTable">
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+      <th>Students</th>
+      <th>Actions</th>
+    </tr>
+  </table>
+</div>
+
+
+<div id="attendance" class="page">
+  <h2>Mark Attendance</h2>
+
+  <div class="formRow">
+    <div>
+      <label>Class</label>
+      <select id="attClass" onchange="loadAttendance()"></select>
+    </div>
+    <div>
+      <label>Date</label>
+      <input type="date" id="attDate" onchange="loadAttendance()">
+    </div>
+    <div>
+      <button onclick="markAllPresent()">Mark all Present</button>
+      <button class="red" onclick="clearAttendance()">Clear this date</button>
+    </div>
+  </div>
+
+  <p class="hint" id="attMessage"></p>
+
+  <table id="attTable">
+    <tr>
+      <th>Roll No</th>
+      <th>Name</th>
+      <th>Present</th>
+      <th>Absent</th>
+      <th>Late</th>
+    </tr>
+  </table>
+</div>
+
+
+<div id="register" class="page">
+  <h2>Monthly Register</h2>
+
+  <div class="formRow">
+    <div>
+      <label>Class</label>
+      <select id="regClass" onchange="showRegister()"></select>
+    </div>
+    <div>
+      <label>Month</label>
+      <input type="month" id="regMonth" onchange="showRegister()">
+    </div>
+  </div>
+
+  <div id="regTable"></div>
+</div>
+
+
+<div id="report" class="page">
+  <h2>Attendance Report</h2>
+
+  <div class="formRow">
+    <div>
+      <label>Class</label>
+      <select id="repClass" onchange="showReport()"></select>
+    </div>
+    <div>
+      <label>From date</label>
+      <input type="date" id="repFrom" onchange="showReport()">
+    </div>
+    <div>
+      <label>To date</label>
+      <input type="date" id="repTo" onchange="showReport()">
+    </div>
+  </div>
+
+  <div id="repSummary"></div>
+
+  <table id="repTable">
+    <tr>
+      <th>Roll No</th>
+      <th>Name</th>
+      <th>Present</th>
+      <th>Absent</th>
+      <th>Late</th>
+      <th>Total Days</th>
+      <th>Percentage</th>
+    </tr>
+  </table>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

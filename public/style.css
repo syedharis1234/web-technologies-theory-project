@@ -1,0 +1,273 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  background: #eef1f5;
+  color: #222;
+}
+
+.menu {
+  background: #1f4e79;
+  color: #fff;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.menu b {
+  font-size: 18px;
+}
+
+#who {
+  margin-left: auto;
+}
+
+.menu button {
+  background: #fff;
+  color: #1f4e79;
+}
+
+.tabs {
+  background: #fff;
+  padding: 8px 20px;
+  border-bottom: 1px solid #ccc;
+}
+
+.tab {
+  background: #e4e9f0;
+  color: #1f4e79;
+  border: 0;
+  padding: 9px 16px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.tab:hover {
+  background: #d3dbe6;
+}
+
+.tab.on {
+  background: #1f4e79;
+  color: #fff;
+}
+
+.page {
+  display: none;
+  background: #fff;
+  margin: 20px;
+  padding: 20px;
+  border: 1px solid #d6dbe2;
+}
+
+.page.on {
+  display: block;
+}
+
+h2 {
+  margin-top: 0;
+  color: #1f4e79;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 18px 0;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 4px;
+}
+
+input,
+select {
+  padding: 7px;
+  border: 1px solid #bbb;
+  font-size: 14px;
+}
+
+select {
+  min-width: 120px;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #8fb3dd;
+}
+
+.formRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 0;
+  background: #1f4e79;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #163d5e;
+}
+
+button.grey {
+  background: #6b7280;
+  color: #fff;
+}
+
+button.red {
+  background: #b91c1c;
+  color: #fff;
+}
+
+button.red:hover {
+  background: #8f1414;
+}
+
+button.small {
+  padding: 4px 8px;
+  font-size: 12px;
+}
+
+.full {
+  width: 100%;
+  margin-top: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 7px 9px;
+  text-align: left;
+}
+
+th {
+  background: #1f4e79;
+  color: #fff;
+}
+
+tr:nth-child(even) td {
+  background: #f4f6f9;
+}
+
+table.scroll {
+  display: block;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.mark {
+  width: 60px;
+  padding: 6px 0;
+  border: 1px solid #ccc;
+  background: #fff;
+  color: #333;
+  font-weight: bold;
+}
+
+.mark.on.P {
+  background: #15803d;
+  border-color: #15803d;
+  color: #fff;
+}
+
+.mark.on.A {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}
+
+.mark.on.L {
+  background: #b45309;
+  border-color: #b45309;
+  color: #fff;
+}
+
+.regBox {
+  display: inline-block;
+  width: 26px;
+  text-align: center;
+  border-radius: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.regBox.P {
+  background: #15803d;
+  color: #fff;
+}
+
+.regBox.A {
+  background: #b91c1c;
+  color: #fff;
+}
+
+.regBox.L {
+  background: #b45309;
+  color: #fff;
+}
+
+.hint {
+  font-size: 13px;
+  color: #666;
+}
+
+.red {
+  color: #b91c1c;
+}
+
+.green {
+  color: #15803d;
+}
+
+.loginBox {
+  width: 340px;
+  margin: 90px auto;
+  background: #fff;
+  border: 1px solid #d6dbe2;
+  padding: 25px;
+}
+
+.loginBox input {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.cards {
+  display: flex;
+  gap: 12px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.card {
+  border: 1px solid #d6dbe2;
+  padding: 12px 18px;
+  min-width: 110px;
+  background: #f7f9fc;
+}
+
+.card b {
+  display: block;
+  font-size: 22px;
+  color: #1f4e79;
+}

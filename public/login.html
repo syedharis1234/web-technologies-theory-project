@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loginBox">
+  <h2>Attendance System</h2>
+
+  <label>Username</label>
+  <input type="text" id="username">
+
+  <label>Password</label>
+  <input type="password" id="password">
+
+  <button class="full" onclick="doLogin()">Login</button>
+
+  <p id="message"></p>
+  <p class="hint">First time here? Use username <b>admin</b> and password <b>admin123</b></p>
+</div>
+
+<script>
+function doLogin() {
+  let username = document.getElementById('username').value;
+  let password = document.getElementById('password').value;
+  let message = document.getElementById('message');
+
+  if (username === '' || password === '') {
+    message.innerHTML = '<span class="red">Please type username and password</span>';
+    return;
+  }
+
+  fetch('/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: username, password: password })
+  })
+    .then(function (result) { return result.json(); })
+    .then(function (data) {
+      if (data.error) {
+        message.innerHTML = '<span class="red">' + data.error + '</span>';
+      } else {
+        message.innerHTML = '<span class="green">Login ok, opening page...</span>';
+        location.href = '/';
+      }
+    })
+    .catch(function () {
+      message.innerHTML = '<span class="red">Cannot reach the server</span>';
+    });
+}
+
+document.addEventListener('keydown', function (event) {
+  if (event.key === 'Enter') doLogin();
+});
+</script>
+
+</body>
+</html>
